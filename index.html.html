@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhiloIAS — Philosophy Optional UPSC CSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --ink-muted: #5a4f3a;
+    --ink-faint: #9c8f76;
+    --parchment: #fdf8f0;
+    --parchment-dark: #f5edd8;
+    --gold: #b8860b;
+    --gold-light: #d4a62a;
+    --gold-pale: #fdf3d8;
+    --sage: #4a6741;
+    --accent: #7c3d2a;
+    --white: #ffffff;
+    --border: rgba(184,134,11,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,248,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-muted);
+    font-size: 0.88rem; font-weight: 400; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold) !important; color: var(--white) !important;
+    padding: 8px 20px !important; border-radius: 4px !important;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, #f0e8d0 0%, var(--parchment) 70%);
+    z-index: 0;
+  }
+  .hero-ornament {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 420px; height: 420px; opacity: 0.07;
+    font-size: 320px; line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    user-select: none; pointer-events: none;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-pale); border: 1px solid rgba(184,134,11,0.3);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink-muted);
+    line-height: 1.7; margin-bottom: 2rem; max-width: 540px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.04em; margin-top: 2px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: white;
+    padding: 13px 28px; border-radius: 4px;
+    text-decoration: none; font-weight: 500; font-size: 0.92rem;
+    letter-spacing: 0.02em; transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--gold); color: var(--gold);
+    padding: 12px 28px; border-radius: 4px;
+    text-decoration: none; font-weight: 500; font-size: 0.92rem;
+    letter-spacing: 0.02em; transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--gold-pale); }
+
+  /* SECTION BASE */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 0 0 30px; height: 1px; background: var(--gold-light); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 400; line-height: 1.25; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc { color: var(--ink-muted); font-size: 0.97rem; line-height: 1.75; max-width: 560px; font-weight: 300; }
+
+  /* WHY PHILOSOPHY */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-top: 4rem;
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .why-card {
+    padding: 2.2rem 2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .why-card:hover { background: var(--gold-pale); }
+  .why-card:nth-child(2n) { border-right: none; }
+  .why-card:nth-last-child(-n+2) { border-bottom: none; }
+  .why-icon { font-size: 1.4rem; margin-bottom: 1rem; color: var(--gold); }
+  .why-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .why-text { font-size: 0.87rem; color: var(--ink-muted); line-height: 1.7; font-weight: 300; }
+
+  /* COURSES */
+  .courses-bg { background: var(--ink); }
+  .courses-bg .section-title { color: var(--parchment); }
+  .courses-bg .section-desc { color: rgba(253,248,240,0.6); }
+  .courses-bg .section-label { color: var(--gold-light); }
+  .courses-bg .section-label::after { background: var(--gold); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .course-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,134,11,0.25);
+    border-radius: 8px; padding: 2rem 1.8rem;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .course-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); opacity: 0; transition: opacity 0.2s;
+  }
+  .course-card:hover { border-color: rgba(184,134,11,0.6); background: rgba(184,134,11,0.05); }
+  .course-card:hover::before { opacity: 1; }
+  .course-tag {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); font-weight: 500;
+    border: 1px solid rgba(184,134,11,0.4); padding: 3px 10px; border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+  .course-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500; color: var(--parchment);
+    margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .course-desc { font-size: 0.85rem; color: rgba(253,248,240,0.55); line-height: 1.7; font-weight: 300; margin-bottom: 1.4rem; }
+  .course-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .meta-item { font-size: 0.78rem; color: rgba(253,248,240,0.45); display: flex; align-items: center; gap: 5px; }
+  .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+  .course-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--gold);
+  }
+  .course-price span { font-size: 0.8rem; color: rgba(253,248,240,0.4); font-family: 'DM Sans', sans-serif; }
+  .badge-upcoming {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--gold); color: var(--ink);
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+  }
+  .badge-live {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: #2d7a3a; color: white;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #6eff80; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* TEST SERIES */
+  .tests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .test-card {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 2rem 1.8rem; transition: all 0.2s;
+  }
+  .test-card:hover { background: var(--gold-pale); border-color: rgba(184,134,11,0.5); }
+  .test-card.featured { background: var(--ink); border-color: transparent; }
+  .test-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .test-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+  .test-card.featured .test-name { color: var(--parchment); }
+  .test-badge {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 600; padding: 3px 10px; border-radius: 12px;
+  }
+  .tb-gold { background: var(--gold-pale); color: var(--gold); border: 1px solid rgba(184,134,11,0.3); }
+  .tb-white { background: rgba(255,255,255,0.1); color: var(--parchment-dark); }
+  .test-features { list-style: none; margin: 0.8rem 0 1.5rem; }
+  .test-features li {
+    font-size: 0.84rem; color: var(--ink-muted); padding: 5px 0;
+    display: flex; gap: 8px; align-items: baseline;
+    border-bottom: 1px dashed rgba(184,134,11,0.12);
+  }
+  .test-card.featured .test-features li { color: rgba(253,248,240,0.6); border-color: rgba(255,255,255,0.06); }
+  .test-features li::before { content: '◆'; color: var(--gold); font-size: 0.45rem; margin-top: 3px; flex-shrink: 0; }
+  .test-price { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--gold); }
+
+  /* MENTORSHIP */
+  .mentor-section { background: var(--parchment-dark); }
+  .mentor-flex { display: flex; gap: 4rem; align-items: center; margin-top: 3rem; flex-wrap: wrap; }
+  .mentor-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem; max-width: 320px; flex-shrink: 0;
+    text-align: center;
+  }
+  .mentor-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #d4a62a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: white;
+    margin: 0 auto 1rem;
+  }
+  .mentor-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .mentor-role { font-size: 0.8rem; color: var(--ink-faint); letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+  .mentor-bio { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.7; font-weight: 300; }
+  .mentor-points { flex: 1; min-width: 280px; }
+  .mentor-point { display: flex; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .mp-icon {
+    width: 44px; height: 44px; border-radius: 4px;
+    background: var(--gold-pale); border: 1px solid rgba(184,134,11,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .mp-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .mp-text { font-size: 0.84rem; color: var(--ink-muted); line-height: 1.65; font-weight: 300; }
+
+  /* RESULTS */
+  .results-row { display: flex; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+  .result-block {
+    flex: 1; min-width: 180px; text-align: center;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--white);
+    transition: background 0.2s;
+  }
+  .result-block:hover { background: var(--gold-pale); }
+  .result-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--gold); line-height: 1;
+  }
+  .result-label { font-size: 0.82rem; color: var(--ink-muted); margin-top: 6px; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--parchment-dark); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.8rem 1.6rem;
+  }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; color: var(--ink);
+    line-height: 1.7; margin-bottom: 1.2rem;
+  }
+  .testi-quote::before { content: '\201C'; font-size: 2rem; color: var(--gold); line-height: 0; vertical-align: -0.5rem; margin-right: 2px; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold-pale); border: 1px solid rgba(184,134,11,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 500; color: var(--gold);
+  }
+  .testi-name { font-weight: 500; font-size: 0.88rem; }
+  .testi-rank { font-size: 0.77rem; color: var(--sage); }
+
+  /* CONTACT */
+  .contact-flex { display: flex; gap: 4rem; margin-top: 3rem; flex-wrap: wrap; }
+  .contact-info { flex: 1; min-width: 260px; }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 1.8rem; }
+  .c-icon {
+    width: 44px; height: 44px; border-radius: 4px;
+    background: var(--gold-pale); border: 1px solid rgba(184,134,11,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .c-label { font-size: 0.75rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .c-val { font-size: 0.95rem; color: var(--ink); }
+  .contact-form { flex: 1; min-width: 280px; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; border: 1px solid var(--border);
+    background: var(--white); padding: 11px 14px;
+    border-radius: 4px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(253,248,240,0.5);
+    padding: 3rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(184,134,11,0.2);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500;
+    color: var(--parchment);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(253,248,240,0.45); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.78rem; width: 100%; text-align: center; margin-top: 1rem; color: rgba(253,248,240,0.25); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* SCROLL ANIM */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .why-card { border-right: none !important; }
+    .tests-grid { grid-template-columns: 1fr; }
+    .mentor-flex { flex-direction: column; }
+    .contact-flex { flex-direction: column; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Philo<span>IAS</span></a>
+  <div class="nav-links">
+    <a href="#courses">Courses</a>
+    <a href="#test-series">Test Series</a>
+    <a href="#mentorship">Mentorship</a>
+    <a href="#results">Results</a>
+    <a href="#contact" class="nav-cta">Enroll Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament">φ</div>
+  <div class="hero-content">
+    <div class="hero-badge">Philosophy Optional · UPSC CSE</div>
+    <h1>Master the Art of<br><em>Philosophical Thinking</em><br>for UPSC Mains</h1>
+    <p class="hero-sub">India's most thoughtful preparation program for Philosophy Optional. Structured courses, rigorous test series, and one-on-one mentorship — all designed to take you from clarity to rank.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">340+</div>
+        <div class="stat-label">Selections in 5 Years</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">92%</div>
+        <div class="stat-label">Students Score 280+</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18</div>
+        <div class="stat-label">Top 100 Rankers</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#contact" class="btn-outline">Free Demo Class</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PHILOSOPHY -->
+<section id="why" style="background: var(--white);">
+  <div class="fade-up">
+    <div class="section-label">Why Choose Philosophy</div>
+    <h2 class="section-title">The Most Rewarding Optional<br>in <em>UPSC Mains</em></h2>
+    <p class="section-desc">Philosophy is not just a subject — it's a strategic choice that rewards analytical thinkers with consistent, high-scoring marks across Mains.</p>
+  </div>
+  <div class="why-grid fade-up" style="transition-delay:0.15s">
+    <div class="why-card">
+      <div class="why-icon">📜</div>
+      <div class="why-title">Concise Syllabus</div>
+      <p class="why-text">One of the smallest syllabi among all UPSC optionals — 8 to 10 core topics for Paper I and Paper II, manageable without background study.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <div class="why-title">High Scoring Potential</div>
+      <p class="why-text">Students regularly score 300–330 out of 500 marks, making it one of the highest-scoring optional subjects in recent years.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔗</div>
+      <div class="why-title">GS Synergy</div>
+      <p class="why-text">Ethics (GS Paper IV), Essay, and Interview all benefit directly from philosophical reasoning — one optional, triple impact.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🧩</div>
+      <div class="why-title">No Prior Background Needed</div>
+      <p class="why-text">Our program is built from ground zero. Whether you're from science, engineering, or humanities — anyone can master this optional.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COURSES -->
+<section id="courses" class="courses-bg">
+  <div class="fade-up">
+    <div class="section-label" style="color: var(--gold-light);">Upcoming Courses</div>
+    <h2 class="section-title">Programs Designed for<br><em>Every Stage of Preparation</em></h2>
+    <p class="section-desc">Whether you're starting fresh or refining your answers, we have a structured program tailored for you.</p>
+  </div>
+  <div class="courses-grid fade-up" style="transition-delay:0.1s">
+
+    <div class="course-card">
+      <div class="badge-live"><div class="live-dot"></div>Live Now</div>
+      <div class="course-tag">Foundation</div>
+      <div class="course-name">Comprehensive Foundation Batch 2025</div>
+      <p class="course-desc">Complete coverage of Philosophy Optional — Paper I & II — with recorded lectures, printed notes, and weekly doubt sessions.</p>
+      <div class="course-meta">
+        <span class="meta-item"><span class="meta-dot"></span> 6 Months</span>
+        <span class="meta-item"><span class="meta-dot"></span> 280+ Hours</span>
+        <span class="meta-item"><span class="meta-dot"></span> Online + Offline</span>
+      </div>
+      <div class="course-price">₹18,000 <span>/ full course</span></div>
+    </div>
+
+    <div class="course-card">
+      <div class="badge-upcoming">Upcoming · Aug 2025</div>
+      <div class="course-tag">Mains 2025</div>
+      <div class="course-name">Mains Intensive Crash Programme</div>
+      <p class="course-desc">Targeted 3-month intensive covering high-yield topics, answer writing, previous year question analysis, and model answers.</p>
+      <div class="course-meta">
+        <span class="meta-item"><span class="meta-dot"></span> 3 Months</span>
+        <span class="meta-item"><span class="meta-dot"></span> 120+ Hours</span>
+        <span class="meta-item"><span class="meta-dot"></span> Online Mode</span>
+      </div>
+      <div class="course-price">₹9,500 <span>/ full course</span></div>
+    </div>
+
+    <div class="course-card">
+      <div class="badge-upcoming">Upcoming · Sep 2025</div>
+      <div class="course-tag">Advanced</div>
+      <div class="course-name">Answer Writing Mastery Workshop</div>
+      <p class="course-desc">Advanced answer writing techniques, structure, keyword mapping, and evaluator-focused formatting — daily evaluated answers.</p>
+      <div class="course-meta">
+        <span class="meta-item"><span class="meta-dot"></span> 6 Weeks</span>
+        <span class="meta-item"><span class="meta-dot"></span> Daily Practice</span>
+        <span class="meta-item"><span class="meta-dot"></span> 1:1 Evaluation</span>
+      </div>
+      <div class="course-price">₹5,500 <span>/ 6 weeks</span></div>
+    </div>
+
+    <div class="course-card">
+      <div class="badge-upcoming">Upcoming · Jul 2025</div>
+      <div class="course-tag">Weekend Batch</div>
+      <div class="course-name">Working Professionals Weekend Batch</div>
+      <p class="course-desc">Weekend-only classes for aspirants in jobs. Saturdays and Sundays, 6–9 PM. Same quality content, flexible schedule.</p>
+      <div class="course-meta">
+        <span class="meta-item"><span class="meta-dot"></span> 9 Months</span>
+        <span class="meta-item"><span class="meta-dot"></span> Weekend Only</span>
+        <span class="meta-item"><span class="meta-dot"></span> Online Mode</span>
+      </div>
+      <div class="course-price">₹14,000 <span>/ full course</span></div>
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;" class="fade-up">
+    <a href="#contact" class="btn-primary">Register Interest / Enroll</a>
+  </div>
+</section>
+
+<!-- TEST SERIES -->
+<section id="test-series">
+  <div class="fade-up">
+    <div class="section-label">Test Series</div>
+    <h2 class="section-title">Prove Your Preparation<br><em>Under Exam Conditions</em></h2>
+    <p class="section-desc">Our test series is modelled exactly on UPSC Mains — evaluated by experienced mentors with detailed feedback and rank benchmarking.</p>
+  </div>
+  <div class="tests-grid fade-up" style="transition-delay:0.1s">
+    <div class="test-card">
+      <div class="test-header">
+        <div class="test-name">Part Syllabus Test Series</div>
+        <span class="test-badge tb-gold">Basic</span>
+      </div>
+      <ul class="test-features">
+        <li>8 Tests covering Paper I & II separately</li>
+        <li>Evaluated and returned within 5 days</li>
+        <li>Marks + written comments on each answer</li>
+        <li>Comparative rank among all participants</li>
+        <li>Access to model answer booklets</li>
+      </ul>
+      <div class="test-price">₹3,500</div>
+      <a href="#contact" class="btn-outline" style="margin-top:1rem; display:inline-block; font-size:0.85rem; padding: 9px 20px;">Enroll</a>
+    </div>
+
+    <div class="test-card featured">
+      <div class="test-header">
+        <div class="test-name">Full Mains Test Series</div>
+        <span class="test-badge tb-white">Recommended</span>
+      </div>
+      <ul class="test-features">
+        <li>16 Full-length tests — Paper I & II combined</li>
+        <li>Evaluated within 48 hours by senior faculty</li>
+        <li>Detailed performance analytics dashboard</li>
+        <li>One-on-one doubt session post each test</li>
+        <li>Printed question booklets dispatched (optional)</li>
+        <li>All-India rank and percentile report</li>
+        <li>Final revision mock with interview discussion</li>
+      </ul>
+      <div class="test-price">₹7,200</div>
+      <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block; font-size:0.85rem; padding: 9px 20px;">Enroll Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORSHIP -->
+<section id="mentorship" class="mentor-section">
+  <div class="fade-up">
+    <div class="section-label">Mentorship Programme</div>
+    <h2 class="section-title">Personalised Guidance<br><em>Every Step of the Way</em></h2>
+    <p class="section-desc">Beyond classroom teaching — we walk alongside you through your entire preparation journey with structured one-on-one mentorship.</p>
+  </div>
+  <div class="mentor-flex fade-up" style="transition-delay:0.1s">
+    <div class="mentor-card">
+      <div class="mentor-avatar">RV</div>
+      <div class="mentor-name">Dr. Radhika Verma</div>
+      <div class="mentor-role">IAS (Retd.) · AIR 7 · Philosophy Optional</div>
+      <p class="mentor-bio">Former IAS officer with over 18 years of civil service experience. Scored 318 in Philosophy Optional. Has personally mentored 200+ selections.</p>
+    </div>
+    <div class="mentor-points">
+      <div class="mentor-point">
+        <div class="mp-icon">🎯</div>
+        <div>
+          <div class="mp-title">Personalised Study Plan</div>
+          <p class="mp-text">Custom weekly and monthly study plans based on your current level, target rank, and available hours.</p>
+        </div>
+      </div>
+      <div class="mentor-point">
+        <div class="mp-icon">📝</div>
+        <div>
+          <div class="mp-title">Answer Evaluation & Feedback</div>
+          <p class="mp-text">Your answers evaluated personally with written and verbal feedback every week — not auto-graded.</p>
+        </div>
+      </div>
+      <div class="mentor-point">
+        <div class="mp-icon">📞</div>
+        <div>
+          <div class="mp-title">Monthly 1:1 Counselling Call</div>
+          <p class="mp-text">Dedicated 45-minute session with your assigned mentor every month to discuss progress and strategy.</p>
+        </div>
+      </div>
+      <div class="mentor-point">
+        <div class="mp-icon">🎤</div>
+        <div>
+          <div class="mp-title">Mock Interview Preparation</div>
+          <p class="mp-text">Philosophy-based questions in personality test, with mock panels and confidence-building sessions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 2.5rem;" class="fade-up">
+    <a href="#contact" class="btn-primary">Apply for Mentorship</a>
+    <a href="#contact" class="btn-outline" style="margin-left:1rem;">Know More</a>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="fade-up">
+    <div class="section-label">Our Track Record</div>
+    <h2 class="section-title">Results That <em>Speak</em></h2>
+    <p class="section-desc">Year after year, our students consistently achieve outstanding marks in Philosophy Optional, translating to top ranks in the final merit list.</p>
+  </div>
+  <div class="results-row fade-up" style="transition-delay:0.1s">
+    <div class="result-block"><div class="result-num">340+</div><div class="result-label">Total Selections (2019–2024)</div></div>
+    <div class="result-block"><div class="result-num">18</div><div class="result-label">Top 100 All-India Rank Holders</div></div>
+    <div class="result-block"><div class="result-num">308</div><div class="result-label">Average Marks (Best Batch)</div></div>
+    <div class="result-block"><div class="result-num">92%</div><div class="result-label">Students Scoring Above 280</div></div>
+    <div class="result-block"><div class="result-num">6</div><div class="result-label">Consecutive Years of Results</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="fade-up">
+    <div class="section-label">Student Voices</div>
+    <h2 class="section-title">What Our Students Say</h2>
+  </div>
+  <div class="testimonials-grid fade-up" style="transition-delay:0.1s">
+    <div class="testi-card">
+      <p class="testi-quote">The answer writing feedback was transformative. My marks jumped from 230 to 306 in one attempt. The mentorship made all the difference.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Arjun Kumar</div>
+          <div class="testi-rank">AIR 43 · UPSC CSE 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">As an engineer, I was nervous about Philosophy. The foundation course was so well-structured that within 3 months I felt completely confident.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SP</div>
+        <div>
+          <div class="testi-name">Sneha Pathak</div>
+          <div class="testi-rank">AIR 112 · UPSC CSE 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">The test series was harder than the actual exam. When I sat for mains, I felt calm and prepared. Scored 318 — my best performance ever.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div>
+          <div class="testi-name">Mohammed Rafiq</div>
+          <div class="testi-rank">AIR 67 · UPSC CSE 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Start Your <em>Philosophy Journey</em><br>Today</h2>
+  </div>
+  <div class="contact-flex fade-up" style="transition-delay:0.1s">
+    <div class="contact-info">
+      <p style="color:var(--ink-muted); font-size:0.93rem; line-height:1.75; font-weight:300; margin-bottom:2rem;">
+        Have questions about which course is right for you? Want a free demo class first? Reach out — our team responds within 24 hours.
+      </p>
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-val">Plot 12, Mukherjee Nagar, Delhi – 110009<br>Near Metro Gate 3</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label">Phone</div>
+          <div class="c-val">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">✉️</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-val">hello@philoias.in</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-label">Office Hours</div>
+          <div class="c-val">Mon – Sat, 9:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem; display:flex; gap:0.8rem;">
+        <a href="#" class="btn-outline" style="font-size:0.82rem; padding:8px 16px;">Telegram Group</a>
+        <a href="#" class="btn-outline" style="font-size:0.82rem; padding:8px 16px;">YouTube Channel</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><input type="text" placeholder="Your Full Name"></div>
+        <div class="form-group"><input type="tel" placeholder="Phone Number"></div>
+      </div>
+      <div class="form-group"><input type="email" placeholder="Email Address"></div>
+      <div class="form-group">
+        <select>
+          <option value="" disabled selected>Which course are you interested in?</option>
+          <option>Foundation Batch 2025</option>
+          <option>Mains Intensive Crash Programme</option>
+          <option>Answer Writing Mastery Workshop</option>
+          <option>Weekend Professional Batch</option>
+          <option>Test Series Only</option>
+          <option>Mentorship Programme</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Tell us about your preparation stage and any specific questions..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="alert('Thank you! We will contact you within 24 hours.')" style="border:none; cursor:pointer; width:100%; text-align:center; font-size:0.95rem;">Send Message & Book Free Demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Philo<span>IAS</span></div>
+  <div class="footer-links">
+    <a href="#courses">Courses</a>
+    <a href="#test-series">Test Series</a>
+    <a href="#mentorship">Mentorship</a>
+    <a href="#results">Results</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 PhiloIAS. All rights reserved. UPSC is a trademark of Union Public Service Commission.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
